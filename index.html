@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5ec">
+<title>星愿工坊 · 你的专属节日动画</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 42 46" width="38" height="42" aria-hidden="true"><path fill="#e1a032" d="M21 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path fill="#14614e" d="M21 12L10 24h5L5 34h7L2 42h38l-10-8h7L27 24h5z"/><circle cx="21" cy="31" r="4" fill="#e45439"/></svg>星愿工坊 <small>STARWISH</small></div>
+  <nav><button id="import" data-icon="folder">导入配置</button><button id="save" data-icon="save">保存配置</button></nav>
+</header>
+<main>
+  <section class="player" aria-label="动画预览">
+    <div class="screen"><canvas width="1080" height="1440" id="screen" aria-label="节日动画"></canvas>
+      <button id="full" data-icon="full" aria-label="全屏预览" title="全屏预览"></button>
+    </div>
+    <div class="transport">
+      <button id="play" data-icon="play" aria-label="播放"></button>
+      <button id="replay" data-icon="replay" title="从头播放" aria-label="从头播放"></button>
+      <input id="seek" type="range" min="0" max="12.13333" step=".001" value="5" aria-label="播放位置">
+      <output id="time"></output>
+      <button id="sound" data-icon="mute" aria-label="打开铃声" aria-pressed="false"></button>
+    </div>
+  </section>
+  <section class="editor" aria-label="定制动画">
+    <div class="heading"><h1>定制你的祝福</h1><button id="reset" data-icon="replay">重置</button></div>
+    <fieldset><legend>选择角色</legend>
+      <div id="actors" class="options"></div>
+      <div id="crop" hidden><label><input id="circle" type="checkbox"> 裁成圆形</label><button id="again">重新选图</button></div>
+    </fieldset>
+    <fieldset><legend>排列形状</legend>
+      <div id="shapes" class="options"></div>
+      <div id="custom" hidden><div id="grid" aria-label="自绘排列"></div><button id="clear">只留中心</button></div>
+    </fieldset>
+    <fieldset class="colors"><legend>灯光配色</legend><div id="palette"></div></fieldset>
+    <div class="words">
+      <label for="message">祝福语</label>
+      <div class="entry"><input id="message" maxlength="20" placeholder="输入主标题"><span></span></div>
+      <div class="entry"><input id="subtitle" aria-label="副标题" maxlength="36" placeholder="输入副标题，可留空"><span></span></div>
+    </div>
+    <div class="actions">
+      <button id="card" data-icon="mail">生成贺卡</button>
+      <button id="download" data-icon="down">导出作品</button>
+    </div>
+    <p id="hint">照片只在本机处理 · 无需注册</p>
+  </section>
+</main>
+<footer><span>STARWISH &nbsp; / &nbsp; 手作节日动画</span><button id="help">使用说明</button></footer>
+<input type="file" hidden id="photo" accept="image/png,image/jpeg,image/webp">
+<input type="file" hidden id="file" accept=".json,application/json">
+<dialog id="modal">
+  <form method="dialog"><button aria-label="关闭" data-icon="close"></button></form>
+  <div id="exportPanel">
+    <h2>导出作品</h2>
+    <p>画幅 3∶4，分辨率 1080 × 1440。铃声开关决定视频是否有声。</p>
+    <button class="wide" id="movie" data-icon="movie">保存视频</button>
+    <button class="wide" id="png" data-icon="photo">保存点灯海报 · PNG</button>
+    <p id="recordInfo" role="status"></p>
+  </div>
+  <div id="guide" hidden>
+    <h2>制作一份祝福</h2>
+    <p>选择内置角色或上传 PNG、JPG、WebP。透明图片可取消圆形裁切。选“自绘”后点格子，至少保留一格。</p>
+    <p>编辑时显示点灯后的效果。点预览下方的回转箭头从头播放，点喇叭开关铃声。</p>
+    <p>“保存配置”下载可导回的 JSON。“生成贺卡”下载能离线播放的 HTML，收件人用浏览器打开即可。“导出作品”可下载海报或录制视频。</p>
+    <p>配置、贺卡和作品都可能包含你选择的照片，请只分享你愿意公开的内容。刷新页面前请先保存配置。</p>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="./art.js"></script>
+<script src="./scene.js"></script>
+<script src="./music.js"></script>
+<script src="./app.js"></script>
+<script src="./webm.js"></script>
+<script src="./export.js"></script>
+</body>
+</html>

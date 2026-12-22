@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+:root{--ink:#163f34;--green:#135c49;--paper:#faf7ef;--line:#deded2;--muted:#6a786e;--accent:#ba3b28}
+body{margin:0;color:var(--ink);font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 18% 60%,#edeedf,transparent 55%),var(--paper)}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:550;padding:8px;border-radius:10px;transition:background .15s,border-color .15s,transform .15s}
+button:hover{background:#174f4110}
+button:active{transform:scale(.97)}
+button:disabled{cursor:wait;opacity:.6}
+button svg{width:19px;height:19px;flex-shrink:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #d69b40;outline-offset:2px}
+header,footer,main{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand,nav,.transport,.heading,#crop,.actions,.colors,#palette{display:flex;align-items:center}
+.brand{gap:10px;font-weight:800;font-size:22px;letter-spacing:1px}
+small,footer span{letter-spacing:2px;font:600 11px Georgia;color:var(--muted)}
+small{border-left:1px solid #c9cfc5;padding-left:13px;margin-left:3px}
+nav{gap:15px;font-size:14px}
+#save,#card{border:1px solid #bacbc1;padding:9px 16px;background:#ffffff54}
+#save:hover,#card:hover{background:white}
+main{max-width:972px;display:grid;grid-template-columns:minmax(0,1fr) minmax(395px,1fr);gap:clamp(35px,6vw,86px);padding:38px 0 26px}
+.player{width:100%;max-width:470px;margin:auto;align-self:center}
+.screen{position:relative;border-radius:25px;overflow:hidden;box-shadow:0 20px 40px -18px #193d3590;background:#04181a;aspect-ratio:3/4}
+canvas{display:block;width:100%;height:100%;object-fit:contain}
+#full{position:absolute;top:15px;right:15px;background:#001d2180;color:#fff;border:1px solid #ffffff40}
+.screen:fullscreen{border-radius:0;background:black}
+.transport{gap:9px;margin:15px 0 0}
+.transport button{border-radius:50%;height:38px;width:38px;flex-shrink:0}
+#play,#download{background:var(--green);color:#fff}
+#play:hover,#download:hover{background:#0b4536}
+#seek{width:100%;min-width:40px;accent-color:var(--green);cursor:pointer;height:5px}
+#time{font:13px ui-monospace,monospace;white-space:nowrap}
+.heading{justify-content:space-between;margin-bottom:23px}
+h1,h2{margin:0;font-size:30px;letter-spacing:1px;font-family:"Songti SC",SimSun,serif}
+#reset,#again,#clear{font-size:13px;color:var(--muted)}
+#reset svg{width:15px}
+fieldset{padding:0;margin:0 0 22px;border:none;min-width:0}
+legend,.words label{padding:0;display:block;margin:0 0 10px;font-weight:650}
+.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.options button,.entry,.wide{font-size:14px;background:#fffef9;border:1px solid var(--line);border-radius:13px;position:relative}
+.options button:hover,.wide:hover{border-color:#659586}
+#actors button{flex-direction:column;gap:2px;padding:7px 0 9px}
+#actors img,#actors svg{width:55px;height:55px;object-fit:contain}
+#actors svg{padding:12px;color:var(--muted)}
+#actors button:last-child{border-style:dashed}
+.options button[aria-pressed=true]{border:1px solid var(--green)!important;box-shadow:inset 0 0 0 1px var(--green);background:#e7f1e7}
+#actors button[aria-pressed=true]::after{content:'✓';position:absolute;top:5px;right:5px;border-radius:50%;background:var(--green);color:white;width:17px;line-height:17px;font-size:11px}
+#shapes button{flex-direction:column;gap:4px;padding:10px 2px}
+#shapes svg{width:26px;height:26px}
+#crop,#custom{justify-content:space-between;margin-top:9px;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:244px;margin:auto}
+#grid button{background:#e1e2d7;aspect-ratio:1;border-radius:5px}
+#grid [aria-pressed=true]{background:var(--green)}
+#clear{display:block;margin:auto}
+.colors{justify-content:space-between;min-height:42px}
+.colors legend{float:left;margin:0}
+#palette{gap:6px}
+#palette button{gap:6px;font-size:13px;padding:5px 7px}
+#palette i{width:23px;height:23px;border-radius:50%}
+#palette [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:2px}
+.entry{margin:9px 0;display:flex;align-items:center;padding:0 15px;gap:10px}
+.entry:focus-within{border-color:var(--green)}
+.entry input{outline:none;border:0;background:none;width:100%;height:45px;min-width:0;font-size:15px}
+.entry span{color:var(--muted);font-size:12px}
+.actions{margin:25px 0 0;gap:12px}
+.actions button{height:52px;flex:1;font-size:16px;border-radius:14px}
+#download{flex:1.3}
+#hint{margin:12px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:14px 0 18px;font-size:13px}
+footer span{letter-spacing:1.2px}
+dialog{width:min(430px,94vw);border:0;border-radius:20px;color:var(--ink);padding:27px;background:var(--paper);line-height:1.8}
+dialog::backdrop{background:#071e1bb3}
+dialog form{float:right}
+dialog h2{font-size:24px}
+.wide{display:flex;width:100%;margin-top:12px;padding:12px}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:12px 21px;border-radius:16px;background:var(--ink);color:white;width:max-content;max-width:90vw;z-index:10}
+@media(max-width:1150px){body{padding:0 4%}}
+@media(max-width:825px){
+  main{grid-template-columns:1fr;max-width:490px;gap:22px;padding-top:21px}
+  .player{max-width:min(100%,45vh)}
+  .transport{gap:3px;margin-top:9px}
+  .transport button{width:33px;height:33px;padding:5px}
+  #time{font-size:11px}
+  header{height:65px}small{display:none}
+  nav{gap:3px;font-size:12px}nav button,#save{padding:7px;gap:3px}
+  .brand{font-size:18px;gap:4px}.brand svg{width:28px}
+  h1{font-size:24px}.heading{margin-bottom:17px}
+  .options{gap:7px}
+  #palette{gap:3px}#palette button{font-size:12px;padding:4px}
+  #palette i{width:19px;height:19px}
+  .actions button{font-size:14px}
+}
+@media(max-width:375px){nav svg{display:none}#palette button{font-size:11px}.options button{font-size:13px}}
